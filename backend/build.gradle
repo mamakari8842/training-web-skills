@@ -1,0 +1,34 @@
+plugins {
+    id 'java'
+    id 'org.springframework.boot' version '3.2.2' // Spring Bootのプラグイン
+    id 'io.spring.dependency-management' version '1.1.4' // 依存関係管理
+}
+
+group = 'com.example'
+version = '0.0.1-SNAPSHOT'
+
+java {
+    sourceCompatibility = '21' // 自分のJDKバージョンに合わせて変更
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    // これが @RestController を認識させるための核心です！
+    implementation 'org.springframework.boot:spring-boot-starter-web'
+    implementation 'org.springframework.boot:spring-boot-starter-data-jpa'
+    runtimeOnly 'com.h2database:h2'
+    compileOnly 'org.projectlombok:lombok' // Getter/Setter自動化
+    annotationProcessor 'org.projectlombok:lombok'
+
+    // 開発を楽にするツール（自動再起動など）
+    developmentOnly 'org.springframework.boot:spring-boot-devtools'
+
+    testImplementation 'org.springframework.boot:spring-boot-starter-test'
+}
+
+tasks.named('test') {
+    useJUnitPlatform()
+}
